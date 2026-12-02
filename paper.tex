@@ -1,0 +1,356 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,geometry,microtype}
+\geometry{left=1in,right=1in,top=.86in,bottom=.84in}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Oscillating convolution ratios on a torsion-free group},pdfauthor={Peiwei Wu and Qian Peng}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\title{Oscillating convolution ratios on a torsion-free group}
+\author{Peiwei Wu\qquad Qian Peng\thanks{Corresponding author.}}
+\date{December 2, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a finitely generated torsion-free solvable group and a finitely supported real group-algebra element whose positive convolution square has an oscillating normalized coefficient. At a central element, the signed ratios have every point of the interval from minus one to one as a subsequential limit, already along even powers. Consequently the absolute ratios have the full unit interval as their set of subsequential limits. This answers a question of MSMalekan. The construction combines two lazy random walks whose return probabilities dominate one another on alternate scales. A Fourier coefficient in an additional cyclic factor detects which walk dominates. The two walks come from class-two lamp groups with different sets of allowed commutators.
+\end{abstract}
+
+\section{The ratio problem}
+
+Write $[x]u$ for the coefficient of $x$ in a group-algebra element $u$,
+write $e$ for the identity, and set $[x]u^*=\overline{[x^{-1}]u}$.
+For $\alpha\ne 0$ in $\C[G]$, its convolution square $\beta=\alpha^*\alpha$
+is positive as an operator on $\ell^2(G)$. Every power $\beta^n$, $n\ge1$,
+is positive, so its largest coefficient in absolute value is attained at $e$.
+MSMalekan asked in 2018 whether the ratios $|[g]\beta^n|/[e]\beta^n$ converge
+on torsion-free groups, assuming $[e]\beta=1$, $|[g]\beta|<1$ for every
+$g\ne e$, and $|\supp\alpha|\ge2$ \cite{mo}.
+
+\begin{theorem}\label{main}
+There exist a finitely generated torsion-free solvable group $G$, an element
+$\alpha\in\R[G]$ with $|\supp\alpha|\ge2$, and a central element $z$ of
+infinite order with the following properties. For $\beta=\alpha^*\alpha$,
+\[
+ [e]\beta=1,\qquad |[g]\beta|<1\quad(g\ne e).
+\]
+Along even powers the signed ratios $[z]\beta^{2n}/[e]\beta^{2n}$ have
+cluster set $[-1,1]$. Over all powers the absolute ratios
+$|[z]\beta^n|/[e]\beta^n$ have cluster set $[0,1]$.
+\end{theorem}
+
+For comparison, Avez's ratio theorem gives limit one for every group element
+for symmetric, aperiodic generating probability measures on amenable
+groups \cite{avez,elder}. Our group is solvable, hence amenable.
+Here $\beta$ has signed coefficients, although $\alpha^*\alpha$ still
+enforces operator positivity. Kozma constructed a graph on which the ratio
+of the diagonal heat kernels at two vertices fails to converge \cite{kozma}.
+In Theorem~\ref{main} the two coefficients belong to the same convolution
+kernel on a group, and one of them is off diagonal.
+
+Our starting point is an elementary constraint on any proposed example.
+Normalized even powers change slowly (Lemma~\ref{smooth}), so their real
+coefficients cannot jump repeatedly from $-1$ to $1$ without accumulating
+everywhere in between. To produce the two endpoints, we put two independent
+walks on different direct factors. A cyclic factor converts the relative
+sizes of their return probabilities into the sign of one coefficient.
+Section~\ref{sec:walks} constructs the two walks explicitly. The use of
+short independent commutators to control return probabilities is motivated by
+the nilpotent-by-cyclic groups of Erschler and Zheng \cite[Section~5]{ez}.
+
+\section{From crossing return probabilities to coefficient oscillation}
+
+Let $P\in\R[A]$ and $Q\in\R[B]$ be finitely supported symmetric probability
+measures with positive holding probability. Put $p(k)=[e]P^{2k}$ and
+$q(k)=[e]Q^{2k}$. These numbers lie in $(0,1]$ and decrease weakly, since
+$p(k)=\|P^k\|_2^2$ and convolution by a probability is a contraction.
+For $0<\delta<1$ write $[\delta n]=\lfloor\delta n\rfloor$.
+
+\begin{proposition}\label{criterion}
+Suppose there are even sequences $m_j, n_j\to\infty$ such that, for every
+fixed $0<\delta<1$,
+\begin{equation}\label{cross}
+ (2m_j+1)\frac{q([\delta m_j])}{p(m_j)}\longrightarrow0,\qquad
+ (2n_j+1)\frac{p([\delta n_j])}{q(n_j)}\longrightarrow0 .
+\end{equation}
+In $A\times B\times\langle z\rangle$, with $\langle z\rangle\simeq\Z$, put
+\begin{equation}\label{alpha}
+ \alpha_0=\tfrac12(1+z)P+\tfrac12(1-z)Q,\qquad T=\alpha_0^*\alpha_0 .
+\end{equation}
+Then $[z]T^{2n}/[e]T^{2n}$ has cluster set $[-1,1]$.
+\end{proposition}
+
+The two factors $1+z$ and $1-z$ have peaks at opposite characters of
+$\Z$. We first compute exactly what the first Fourier coefficient records.
+Set $u=(1+z)/2$ and $v=(1-z)/2$. The mixed term vanishes because
+$u^*v+v^*u=0$ and $P,Q$ commute. At $z=e^{i\theta}$ we therefore have
+\[
+ T(\theta)=\cos^2(\theta/2)P^2+\sin^2(\theta/2)Q^2 .
+\]
+Define
+\[
+ w_{n,k}=\binom nk\int_0^{2\pi}\!
+       \cos^{2k}(\theta/2)\sin^{2(n-k)}(\theta/2)\,\frac{d\theta}{2\pi}.
+\]
+These weights sum to one, and both endpoint weights are
+$4^{-n}\binom{2n}{n}\ge(2n+1)^{-1}$. The latter inequality follows by
+comparing the middle binomial coefficient with the average.
+The constant coefficient and its first harmonic are
+\begin{align}
+ s_n=[e]T^n &=\sum_{k=0}^n w_{n,k}p(k)q(n-k),\label{srow}\\
+ [z]T^n &=\sum_{k=0}^n\frac{2k-n}{n+1}\,w_{n,k}p(k)q(n-k).\label{first}
+\end{align}
+Indeed the first harmonic inserts $e^{-i\theta}$ in the integral. Symmetry
+kills its imaginary part. Inserting
+$\cos\theta=2\cos^2(\theta/2)-1$ multiplies the integral by
+$2(k+1/2)/(n+1)-1$, by the beta integral recurrence.
+
+After division by $s_n>0$, the terms in \eqref{srow} form a probability
+distribution on $k$. Its mass on $k\le(1-\delta)n$ is bounded by
+$(2n+1)q([\delta n])/p(n)$, using the term $k=n$ in the denominator.
+The mass on $k\ge\delta n$ is bounded by $(2n+1)p([\delta n])/q(n)$
+using $k=0$. Thus $k/m_j$ tends to one in probability at times $m_j$ and
+$k/n_j$ tends to zero at times $n_j$. The score $(2k-n)/(n+1)$ is bounded
+by one. Its expectation in \eqref{first} tends to $1$ and $-1$ on the
+respective sequences.
+
+\begin{lemma}\label{smooth}
+Let $T\ne0$ be a positive bounded convolution operator in the group von
+Neumann algebra and put $s_n=[e]T^n$. For each $g$ the consecutive
+differences of $[g]T^{2n}/s_{2n}$ tend to zero.
+\end{lemma}
+\begin{proof}
+Rescale $T$ to have norm at most one. The diagonal coefficient is the
+canonical trace. The $s_n$ are positive by faithfulness, and
+$s_n^2\le s_{n-1}s_{n+1}$ by Cauchy--Schwarz for the spectral measure
+at $\delta_e$. Hence $s_{n+1}/s_n$ increases to a limit in $(0,1]$.
+Writing $v_n=T^n\delta_e/\sqrt{s_{2n}}$ gives
+\[
+ \langle v_n,v_{n+1}\rangle
+ =\frac{s_{2n+1}}{\sqrt{s_{2n}s_{2n+2}}}
+ =\sqrt{\frac{s_{2n+1}/s_{2n}}{s_{2n+2}/s_{2n+1}}}\longrightarrow1.
+\]
+Consequently $\|v_{n+1}-v_n\|_2\to0$. The normalized coefficient is a
+matrix coefficient of translation on $v_n$: take the right translation
+carrying $\delta_e$ to $\delta_g$, which commutes with left convolution.
+Changing one unit vector $v_n$ to the next changes this coefficient by at
+most $2\|v_{n+1}-v_n\|_2$.
+\end{proof}
+To finish Proposition~\ref{criterion}, the normalized coefficients are real
+and bounded by one. Given $-1<x<1$ and $\varepsilon>0$, choose a late even
+time with coefficient below $x$ and a later even time with coefficient above
+$x$. By Lemma~\ref{smooth}, each step between consecutive even times changes
+the coefficient by less than $\varepsilon$ once the starting time is large.
+The first crossing comes within $\varepsilon$ of $x$. Taking arbitrarily
+late crossings proves the proposition.
+
+\section{A pair of walks with alternating return rates}\label{sec:walks}
+
+\subsection*{The lamp groups}
+For $D\subset\Z_{>0}$ let $E_D=\{(i,j)\in\Z^2:i<j,\ j-i\in D\}$.
+For an index set $I$, write $\Z^{(I)}$ for finitely supported integer
+vectors. Give $N_D=\Z^{(\Z)}\times\Z^{(E_D)}$ the multiplication
+\[
+ (a,c)(b,d)=(a+b,c+d+B_D(a,b)),\qquad
+ B_D(a,b)_{ij}=a_i b_j\quad ((i,j)\in E_D).
+\]
+Bilinearity gives associativity. The second coordinate is central, and
+the quotient by it is free abelian. This proves that $N_D$ is torsion-free
+and at most two-step nilpotent. Translation of all indices acts on $N_D$.
+Write $H_D=N_D\rtimes\Z$, let $t$ be the positive shift, and let $a$ now
+denote the single lamp at zero. Then $a_i=t^iat^{-i}$ is the lamp at $i$.
+For an allowed $(i,j)$ with $i<j$, the commutator
+$a_i a_j a_i^{-1}a_j^{-1}$ is the unit in the central coordinate $(i,j)$.
+Thus $t,a$ generate $H_D$. A torsion element projects trivially to $\Z$
+and then lies in $N_D$, so $H_D$ is torsion-free.
+Our walk and its even-time return are
+\[
+ P_D=\tfrac12 e+\tfrac18(t+t^{-1}+a+a^{-1}),\qquad
+ p_D(n)=[e]P_D^{2n}.
+\]
+For the estimates below the walk multiplies on the right, so a lamp step
+acts at the current head position. Inversion interchanges the left and right
+walks and fixes the identity; symmetry gives the same diagonal coefficients
+in both conventions. Laziness gives $0\le P_D\le I$ on $\ell^2(H_D)$.
+
+\subsection*{Two estimates at a spatial scale}
+At scale $R$ let $J_R=[-2R,2R]\cap\Z$ and let $K_D(R)$ count pairs in
+$E_D\cap J_R^2$. Small $K_D(R)$ makes an almost-invariant box economical.
+Many allowed gaps of size at most $2R$ have the opposite effect: they give
+many independent directions accessible by short words. The following
+estimates quantify these two observations. Constants are absolute.
+
+\begin{lemma}\label{spatial}
+For integers $R\ge2$, $n\ge0$,
+\begin{equation}\label{lower}
+ p_D(n)\ge\exp\left(-C\left[ n/R^2+(R+K_D(R))\log(2R)\right]\right).
+\end{equation}
+If $D$ contains $k\ge1$ distinct gaps in $[1,2R]$, then
+\begin{equation}\label{upper}
+ p_D(n)\le \max\{8\,2^{-Rk},\,\exp(-c n/R^2)\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For \eqref{lower}, restrict the head $s$ to $J_R$, the lamp coordinates
+there to $[-M,M]$, and the allowed pair coordinates there to $[-M^2,M^2]$,
+with all other coordinates zero. Multiply the indicator of the coordinate
+box by the tent $f_0(s)=(2R-|s|)_+$. Denote this function by $f$.
+A shift changes the head alone; its squared difference summed over $s$
+is at most $4R$, whereas $\sum_s f_0(s)^2\ge R^3$.
+Multiplying by $a^{\pm1}$ at position $s$ changes one lamp by one and
+each affected pair coordinate by at most $M$. For the uniform box, the
+fraction of tape configurations for which some move of this kind exits is
+at most $C(R+K_D(R))/M$, by counting the boundary layers of the coordinate
+intervals. Choose $M=\lceil C_0 R^2(R+K_D(R))\rceil$ with $C_0$ sufficiently
+large. The lamp contribution to the energy is then $O(R^{-2})\|f\|_2^2$;
+the shift contribution has the same bound by the tent estimate. It follows
+that $\langle P_Df,f\rangle/\|f\|_2^2\ge1-C_1/R^2$.
+The box has size at most
+\[
+ (4R+1)(2M+1)^{4R+1}(2M^2+1)^{K_D(R)} .
+\]
+Since $K_D(R)\le (4R+1)^2$, the logarithm of this quantity is at most
+$C(R+K_D(R))\log(2R)$. Jensen's inequality for the spectral measure of
+$f/\|f\|_2$ bounds its $2n$-th moment from below by the $2n$-th power of
+its first moment. Every entry of $P_D^{2n}$ is at most $p_D(n)$ by
+Cauchy--Schwarz, so that moment is at most $|\supp f|p_D(n)$.
+This proves \eqref{lower} for large $R$. For the finitely many smaller
+radii, use $p_D(n)\ge2^{-2n}$ and enlarge $C$.
+
+For \eqref{upper}, take $0\le i<R$ and one of the $k$ selected gaps $d$.
+The commutators $[a_i,a_{i+d}]$ are $m=Rk$ independent coordinate units
+and have word lengths at most $L=16R+4$ in $a,t$. They generate a copy of
+$\Z^m$. In a union of its left cosets, a finite set $F$ spans at most
+$|F|\log_2|F|/2$ edges in the positive coordinate directions. To see this,
+split different occupied cosets apart, or split one coset at a varying
+coordinate by an integer cut. The edges across a cut form a matching.
+If the smaller piece has relative size $u$, the induction on $|F|$
+closes because
+$-u\log_2u-(1-u)\log_2(1-u)\ge2u$ for $0\le u\le1/2$,
+by concavity.
+
+Suppose $1\le|F|\le V=2^{m-1}$. At least one of the $m$ directions sends
+half of $F$ or more outside, by the preceding edge bound. A word for that
+direction has length at most $L$; telescoping the cardinalities of symmetric
+differences under translation gives a generator sending at least
+$|F|/(2L)$ outside. The one-step mass exiting $F$ is therefore at least
+$h|F|$ with $h=1/(16L)$.
+
+For completeness, put
+$\mathcal E(u)=\tfrac12\sum_{x,y}P_D(x,y)|u(x)-u(y)|^2$.
+If $u\ge0$ is supported on at most $V$ points, integrate the exiting mass
+of the superlevel sets of $u^2$. Cauchy--Schwarz gives
+\[
+ h\|u\|_2^2\le \tfrac12\sum_{x,y}P_D(x,y)|u(x)^2-u(y)^2|
+ \le \sqrt{2\mathcal E(u)\|u\|_2^2}.
+\]
+For $f=P_D^j\delta_e$ and $v=\|f\|_2^2=p_D(j)\ge4/V$, use
+$u=(f-v/4)_+$. Since $\sum f=1$, this $u$ is supported on at most
+$4/v\le V$ points, and $\|f-u\|_2^2\le v/4$. Hence
+$\mathcal E(f)\ge\mathcal E(u)\ge h^2v/8$.
+Positivity and contractivity give $I-P_D^2\ge I-P_D$, so
+$p_D(j+1)\le(1-h^2/8)p_D(j)$. Once $p_D(j)<4/V$, monotonicity
+maintains that bound. Combining these alternatives proves \eqref{upper}.
+\end{proof}
+
+\subsection*{The two gap sets}
+Let $b_j=2^{100^j}$, $h_j=b_j^7$, and choose
+\[
+ D_A=\bigcup_{j\ge0}[h_j,2h_j)\cap\Z,\qquad
+ D_B=\{k^2:k=1,2,\dots\}.
+\]
+We use $A=H_{D_A}$ and $B=H_{D_B}$, and write $p=p_{D_A}$, $q=p_{D_B}$.
+The square gaps supply a fixed intermediate density. The gaps of $A$ are
+dense at $h_j$, but a window of polynomially greater size can still see
+only the first $2h_j$ possible gaps, until it reaches the next block
+at $h_{j+1}=h_j^{100}$. Table~\ref{scales} records how to place one return
+time in each regime. Write $b=b_j$ throughout.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}llll@{}}
+\toprule
+Time & Walk with larger return & Box radius & Walk with smaller return
+\\ \midrule
+$m=2b^{420}$ & $A$ & $b^{140}$ & $B$: $b^{60}$ square gaps at $R=b^{120}$ \\
+$n=2b^{28}$ & $B$ & $b^{8}$ & $A$: $b^{7}$ block gaps at $R=b^{7}$ \\
+\bottomrule
+\end{tabular}
+\caption{The short commutators on the right force the upper bounds, while
+the boxes give lower bounds for the other walk.}\label{scales}
+\end{table}
+
+For the first row, all gaps of $D_A$ up to $4b^{140}$ are below
+$2b^7$, because $4b^{140}<b^{700}$. Thus
+$K_{D_A}(b^{140})\le (4b^{140}+1)2b^7$.
+Equation~\eqref{lower} gives $p(m)\ge\exp(-C b^{148})$.
+At $R=b^{120}$ the $b^{60}$ positive squares through $R$ give
+$Rk=b^{180}$. Since $m/R^2=2b^{180}$,
+\eqref{upper} gives $q([\delta m])\le 8\exp(-c_\delta b^{180})$
+for every fixed $\delta>0$ and all sufficiently large $j$.
+For the second row at most $2b^4$ squares occur up to $4b^8$, so
+$K_{D_B}(b^8)\le (4b^8+1)2b^4$ and
+$q(n)\ge\exp(-C b^{13})$. In $[b^7,2b^7)$ there are $b^7$ allowed gaps,
+and $n/(b^7)^2=2b^{14}$. Thus
+$p([\delta n])\le8\exp(-c_\delta b^{14})$.
+The inequalities $148<180$ and $13<14$ give \eqref{cross}, including its
+linear prefactors.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Apply Proposition~\ref{criterion} to these walks. Set
+$G=A\times B\times\Z$ and $\alpha=\alpha_0/\|\alpha_0\|_2$, with the
+coefficient $\ell^2$ norm. The coefficient of $z^0$ in \eqref{alpha} is
+$(P+Q)/2$; it has nonzero coefficients at $e$ and at the shift in $A$.
+Normalization gives $[e]\beta=1$ and leaves all ratios unchanged.
+Equality in $|[g]\beta|\le1$ would make a right translate of $\alpha$
+proportional to $\alpha$. It would preserve its nonempty finite support,
+forcing $g$ to have finite order, hence $g=e$. Every signed ratio lies
+in $[-1,1]$ by positivity and reality of the coefficients. Taking absolute
+values on the even subsequences therefore gives precisely $[0,1]$ as
+the cluster set over all times.
+\end{proof}
+
+\paragraph{Formal verification.}
+Lean verifies both the negation of the original convergence statement and
+a separate theorem exhibiting a normalized coefficient with every point of
+$[0,1]$ as an accumulation value along even powers. Its proof uses the
+signed endpoint limits, the small-step estimate and interval interpolation.
+The implementation permits extra central coordinates outside $E_D$. The
+walk lies in the two-generator subgroup described above. Extending a group
+algebra element by zero preserves its products and all the displayed
+coefficients.
+\href{https://doi.org/10.5281/zenodo.24746416}{Archived paper and proofs};
+\href{https://github.com/zxcipo753/torsion-free-convolution-ratios}{source
+and verification instructions}.
+
+\paragraph{Author contributions and use of AI.}
+Peiwei Wu and Qian Peng prepared this paper from their solution to
+MSMalekan's question. They used Codex to develop the construction and
+proof, formalize and test the argument in Lean, check the literature,
+and draft and revise the exposition.
+
+\begin{thebibliography}{9}
+\bibitem{avez} A.~Avez, Limite de quotients pour des marches al\'eatoires
+sur des groupes, \emph{C. R. Acad. Sci. Paris S\'er. A--B}
+\textbf{276} (1973), A317--A320.
+\bibitem{elder} M.~Elder and C.~Rogers, On a theorem of Avez,
+\emph{J. Group Theory} \textbf{22} (2019), 383--395.
+\href{https://doi.org/10.1515/jgth-2018-0042}{doi:10.1515/jgth-2018-0042}.
+\bibitem{ez} A.~Erschler and T.~Zheng, Isoperimetric inequalities,
+shapes of F{\o}lner sets and groups with Shalom's property
+$H_{\mathrm{FD}}$, \emph{Ann. Inst. Fourier} \textbf{70} (2020),
+1363--1402. \href{https://doi.org/10.5802/aif.3360}{doi:10.5802/aif.3360}.
+\bibitem{kozma} G.~Kozma, A graph counterexample to Davies' conjecture,
+\emph{Rev. Mat. Iberoam.} \textbf{30} (2014), 1--12.
+\href{https://doi.org/10.4171/RMI/766}{doi:10.4171/RMI/766}.
+\bibitem{mo} MSMalekan, Do these limits exist?, MathOverflow,
+June 27, 2018. \url{https://mathoverflow.net/q/303786}.
+\end{thebibliography}
+\end{document}

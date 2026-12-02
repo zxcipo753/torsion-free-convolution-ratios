@@ -1,0 +1,21 @@
+{
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "file": "Counterexample.lean",
+  "source_sha256": "5f60b73c4f8aaf6a568cb72477ace947a262c3d50cd10635d90198b060bd3c2b",
+  "checker_exit_status": 0,
+  "theorems": {
+    "OMA.disproof": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MO303786.convolution_ratio_full_interval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "checker": "Lean elaboration, kernel checking and transitive axiom reports",
+  "warnings": "Tactic-style, deprecation, and exponent-evaluation warnings in the original proof."
+}
